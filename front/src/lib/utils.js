@@ -2,15 +2,18 @@
 import toast from 'react-hot-toast';
 
 export const findMenuById = (menus, findMenuId) => {
+  if (!menus || !Array.isArray(menus)) return null;
   // eslint-disable-next-line no-plusplus
   for (let i = 0; i < menus.length; i++) {
     if (menus[i].id === findMenuId) {
       return menus[i];
     }
     // eslint-disable-next-line no-plusplus
-    for (let j = 0; j < menus[i].menus.length; j++) {
-      if (menus[i].menus[j].id === findMenuId) {
-        return menus[i].menus[j];
+    if (menus[i].menus && Array.isArray(menus[i].menus)) {
+      for (let j = 0; j < menus[i].menus.length; j++) {
+        if (menus[i].menus[j].id === findMenuId) {
+          return menus[i].menus[j];
+        }
       }
     }
   }
